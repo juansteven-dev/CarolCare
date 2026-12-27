@@ -127,6 +127,7 @@ if (app.Environment.IsDevelopment())
         await db.Database.MigrateAsync();
     }
 
+    await DemoInventoryBootstrapper.SeedIfEmptyAsync(db);
     await AdminBootstrapper.ProvisionIfConfiguredAsync(db, builder.Configuration);
 }
 
