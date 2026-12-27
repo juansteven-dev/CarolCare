@@ -57,7 +57,8 @@ public sealed class AuthEndpointsTests
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
         var sessions = await client.GetFromJsonAsync<JsonElement>("/api/auth/sessions");
         Assert.True(sessions.GetProperty("success").GetBoolean());
-        Assert.Single(sessions.GetProperty("data").GetProperty("sessions").EnumerateArray());
+        var currentSession = Assert.Single(sessions.GetProperty("data").GetProperty("sessions").EnumerateArray());
+        Assert.Equal(loginData.GetProperty("sessionId").GetString(), currentSession.GetProperty("id").GetString());
 
         var refresh = await client.PostAsJsonAsync("/api/auth/refresh", new { refreshToken });
         Assert.Equal(HttpStatusCode.OK, refresh.StatusCode);
