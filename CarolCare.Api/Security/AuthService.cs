@@ -135,13 +135,15 @@ public sealed class AuthService(
         Guid userId,
         CancellationToken cancellationToken)
     {
-        return await db.Sessions.AsNoTracking()
+        var sessions = await db.Sessions.AsNoTracking()
             .Where(session => session.UserId == userId)
             .OrderByDescending(session => session.CreatedAt)
-            .Select(session => new AuthSessionResponse(
-                session.Id.ToString(), session.UserId.ToString(), session.IsActive,
-                session.ExpiresAt, session.CreatedAt))
             .ToListAsync(cancellationToken);
+
+        // Se convierte en memoria: SQL Server devuelve los GUID en mayúsculas y el login en minúsculas.
+        return sessions.Select(session => new AuthSessionResponse(
+            session.Id.ToString(), session.UserId.ToString(), session.IsActive,
+            session.ExpiresAt, session.CreatedAt)).ToList();
     }
 
     public async Task<bool> RevokeSessionAsync(Guid sessionId, Guid userId, CancellationToken cancellationToken)
