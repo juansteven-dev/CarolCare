@@ -1,0 +1,42 @@
+@baseUrl = http://localhost:4000/api
+@email = ana@example.com
+@password = StrongPass123!
+
+### Register an operator
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ana Morales",
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+### Refresh token
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "paste-refresh-token-here"
+}
+
+### List sessions (set access token in Authorization header)
+GET {{baseUrl}}/auth/sessions
+Authorization: Bearer paste-access-token-here
+Accept: application/json
+
+### Logout
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer paste-access-token-here
+Accept: application/json
