@@ -61,3 +61,7 @@ dotnet build CarolCare.sln
 dotnet test CarolCare.sln
 dotnet run --project CarolCare.Api/CarolCare.Api.csproj
 ```
+
+## Docker
+
+El `Dockerfile` de `CarolCare.Api` genera una imagen con ASP.NET Core 10. El `compose.yaml` del repositorio frontend inicia esta API junto con SQL Server y el sitio web. Consulta allí el procedimiento de clonación y arranque completo. La configuración Compose usa SQL Server Developer y el entorno `Development`; está pensada para desarrollo y presentaciones, no para producción.
