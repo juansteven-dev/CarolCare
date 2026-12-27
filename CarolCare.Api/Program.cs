@@ -126,6 +126,8 @@ if (app.Environment.IsDevelopment())
     {
         await db.Database.MigrateAsync();
     }
+
+    await AdminBootstrapper.ProvisionIfConfiguredAsync(db, builder.Configuration);
 }
 
 app.UseCors("Frontend");
