@@ -7,6 +7,7 @@ public sealed class CarolCareDbContext(DbContextOptions<CarolCareDbContext> opti
 {
     public DbSet<UserAccount> Users => Set<UserAccount>();
     public DbSet<AuthSession> Sessions => Set<AuthSession>();
+    public DbSet<InventoryProduct> Products => Set<InventoryProduct>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -29,6 +30,22 @@ public sealed class CarolCareDbContext(DbContextOptions<CarolCareDbContext> opti
                 .WithMany(user => user.Sessions)
                 .HasForeignKey(session => session.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<InventoryProduct>(entity =>
+        {
+            entity.ToTable("Products");
+            entity.HasKey(product => product.Id);
+            entity.Property(product => product.Name).HasMaxLength(160).IsRequired();
+            entity.Property(product => product.Type).HasMaxLength(40).IsRequired();
+            entity.Property(product => product.Abc).HasMaxLength(1).IsRequired();
+            entity.Property(product => product.Tag).HasMaxLength(8).IsRequired();
+            entity.Property(product => product.Code).HasMaxLength(100).IsRequired();
+            entity.HasIndex(product => product.Code).IsUnique();
+            entity.Property(product => product.Model).HasMaxLength(8).IsRequired();
+            entity.Property(product => product.Location).HasMaxLength(120).IsRequired();
+            entity.Property(product => product.Price).HasPrecision(18, 2);
+            entity.Property(product => product.Supplier).HasMaxLength(160).IsRequired();
         });
     }
 }
